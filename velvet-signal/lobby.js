@@ -3,7 +3,11 @@ const $ = id => document.getElementById(id);
 const rand = n => crypto.getRandomValues(new Uint8Array(n));
 const bytes = value => Array.from(new Uint8Array(value));
 let registering = false, peer, conn, timer, started = false, queue = [];
+const ultra=$('ultra');
+ultra.checked=localStorage.getItem('velvet.graphics.ultra')==='1';
+ultra.onchange=()=>localStorage.setItem('velvet.graphics.ultra',ultra.checked?'1':'0');
 function screen(id, message = '') {
+  $('graphics').hidden=id==='hold';
   for (const panel of ['login','hold','lobby']) $(panel).hidden = panel !== id;
   $('msg').textContent = message;
   $('user').textContent = sessionStorage.velvetUser || '';
@@ -49,6 +53,7 @@ $('copy').onclick = async () => {
 };
 window.party = {
   mode:'local',ended:false,
+  get ultra(){return $('ultra').checked},
   get locked(){return document.pointerLockElement===$('game')},
   finish(){
     this.ended=true;
@@ -77,7 +82,7 @@ async function launch(mode) {
   try {
     const engine = new Engine({executable:'game',canvas,canvasResizePolicy:2,focusCanvas:true,
       onProgress:(a,b)=>{if(b)$('info').textContent='Загрузка веранды… '+Math.floor(a*100/b)+'%'}});
-    await Promise.all([engine.init('game'),engine.preloadFile('game.pck?v=5','game.pck')]);
+    await Promise.all([engine.init('game'),engine.preloadFile('game.pck?v=6','game.pck')]);
     await engine.start({args:['--main-pack','game.pck']});
     document.querySelector('main').hidden = true;
     canvas.hidden = false;
