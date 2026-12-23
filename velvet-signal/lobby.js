@@ -77,7 +77,7 @@ async function launch(mode) {
   try {
     const engine = new Engine({executable:'game',canvas,canvasResizePolicy:2,focusCanvas:true,
       onProgress:(a,b)=>{if(b)$('info').textContent='Загрузка веранды… '+Math.floor(a*100/b)+'%'}});
-    await Promise.all([engine.init('game'),engine.preloadFile('game.pck?v=4','game.pck')]);
+    await Promise.all([engine.init('game'),engine.preloadFile('game.pck?v=5','game.pck')]);
     await engine.start({args:['--main-pack','game.pck']});
     document.querySelector('main').hidden = true;
     canvas.hidden = false;

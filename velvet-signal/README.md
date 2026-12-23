@@ -35,3 +35,4 @@
 - ambientCG — [Marble 023](https://ambientcg.com/view?id=Marble023) и [Marble 006](https://ambientcg.com/view?id=Marble006).
 - Poly Haven — [Grey Plaster 02](https://polyhaven.com/a/grey_plaster_02), [Rosewood Veneer 02](https://polyhaven.com/a/rosewood_veneer_02), [Velour Velvet](https://polyhaven.com/a/velour_velvet).
 - Панорамы Poly Haven — [Shanghai Bund](https://polyhaven.com/a/shanghai_bund) вокруг веранды и [Warm Restaurant Night](https://polyhaven.com/a/warm_restaurant_night) для бликов на глянцевых материалах.
+- Каменная кладка — [Stone Wall](https://polyhaven.com/a/stone_wall) от Poly Haven. Трава — [Grass 004](https://ambientcg.com/view?id=Grass004) от ambientCG. Обе поверхности распространяются по CC0.
