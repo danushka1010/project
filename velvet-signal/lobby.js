@@ -84,7 +84,7 @@ $('game').addEventListener('mousedown',e=>{
   }
 },true);
 function room(host,code) {
-  const prefix='velvet019-v1-';
+  const prefix='velvet019-v2-';
   screen('hold');
   $('info').textContent='Устанавливаем соединение…';
   $('copy').hidden=true;
@@ -110,7 +110,7 @@ function room(host,code) {
         if(a.length!==3||!a.slice(0,2).every(Number.isFinite)||typeof a[2]!=='boolean')return;
       } else {
         if(a.length!==98||!Number.isFinite(a[0])||typeof a[1]!=='boolean'||typeof a[2]!=='string')return;
-        for(let i=3;i<98;i+=5)if(!a.slice(i,i+4).every(Number.isFinite)||typeof a[i+4]!=='boolean'||a[i]<0||a[i]>4)return;
+        for(let i=3;i<98;i+=5)if(!a.slice(i,i+4).every(Number.isFinite)||!Number.isInteger(a[i+4])||a[i+4]<0||a[i+4]>5||a[i]<0||a[i]>94)return;
       }
       if(queue.length>2)queue.shift();
       queue.push(s);

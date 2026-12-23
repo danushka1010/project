@@ -5,7 +5,8 @@
 <title>Вне кадра • Игра для двоих</title>
 <link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{background:#0a151c;color:#f8ebcd;margin:0;font:16px Arial,sans-serif}main{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 42%,#1d3841,transparent 68%)}svg#art{position:absolute;height:100%;width:63%;right:0;bottom:0}article{position:relative;margin:5vh 0 5vh 8vw;width:390px;max-width:85vw}header,footer,.small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:2.5px;color:#e9b978}header{display:flex;align-items:center;gap:15px}header:before{content:"";display:block;width:43px;border-top:2px solid}h1{font:bold clamp(65px,7.6vw,130px)/.86 Georgia,serif;letter-spacing:-.065em;margin:28px 0 34px}h1 span{color:#f56749}input,button{display:block;width:100%;padding:16px 19px;font:600 16px Arial;border:1px solid #577079;background:#0c1b24bb;color:inherit;border-radius:4px;margin:10px 0}input{font-weight:400}input:focus{outline:1px solid #ffcc82}button{background:#f7c886;color:#111b23;border-color:transparent;cursor:pointer;transition:.2s}button:hover{filter:brightness(1.14);transform:translateY(-1px)}button.alt{color:#ffdc9e;background:#132832;border-color:#536775}button.link{background:none;color:#f7c886;font-size:14px;padding:5px}p{color:#bbcccb;font:15px/1.55 Arial;margin:14px 0}footer{margin-top:32px;color:#94aeae;font-size:11px}#msg{color:#ffa68a;line-height:1.45}#code{font:bold 46px monospace;letter-spacing:8px}canvas{width:100vw;height:100vh;outline:none;display:block}canvas[hidden],[hidden]{display:none!important}#copy{margin-top:25px}hr{border:0;border-top:1px solid #375059;margin:22px 0}#join{display:flex;gap:8px}#join button{width:43%}#join input{width:57%;text-transform:uppercase}#join input::placeholder{text-transform:none} @media(max-width:850px){svg#art{opacity:.3;width:100%}article{margin:40px auto}main{background:#0a141b}}
+@font-face{font-family:Manrope;src:url('Manrope.ttf') format("truetype");font-display:swap}
+*{box-sizing:border-box}body{background:#0a151c;color:#f8ebcd;margin:0;font:16px Manrope,Arial,sans-serif}main{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 42%,#1d3841,transparent 68%)}svg#art{position:absolute;height:100%;width:63%;right:0;bottom:0}article{position:relative;margin:5vh 0 5vh 8vw;width:390px;max-width:85vw}header,footer,.small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:2.5px;color:#e9b978}header{display:flex;align-items:center;gap:15px}header:before{content:"";display:block;width:43px;border-top:2px solid}h1{font:bold clamp(65px,7.6vw,130px)/.86 Georgia,serif;letter-spacing:-.065em;margin:28px 0 34px}h1 span{color:#f56749}input,button{display:block;width:100%;padding:16px 19px;font:600 16px Manrope,Arial;border:1px solid #577079;background:#0c1b24bb;color:inherit;border-radius:4px;margin:10px 0}input{font-weight:400}input:focus{outline:1px solid #ffcc82}button{background:#f7c886;color:#111b23;border-color:transparent;cursor:pointer;transition:.2s}button:hover{filter:brightness(1.14);transform:translateY(-1px)}button.alt{color:#ffdc9e;background:#132832;border-color:#536775}button.link{background:none;color:#f7c886;font-size:14px;padding:5px}p{color:#bbcccb;font:15px/1.55 Manrope,Arial;margin:14px 0}footer{margin-top:32px;color:#94aeae;font-size:11px}#msg{color:#ffa68a;line-height:1.45}#code{font:bold 46px monospace;letter-spacing:8px}canvas{width:100vw;height:100vh;outline:none;display:block}canvas[hidden],[hidden]{display:none!important}#copy{margin-top:25px}hr{border:0;border-top:1px solid #375059;margin:22px 0}#join{display:flex;gap:8px}#join button{width:43%}#join input{width:57%;text-transform:uppercase}#join input::placeholder{text-transform:none} @media(max-width:850px){svg#art{opacity:.3;width:100%}article{margin:40px auto}main{background:#0a141b}}
 </style>
 <main>
 <svg id="art" viewBox="0 0 880 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
@@ -46,11 +47,11 @@
 <input id="pass" type="password" minlength="6" maxlength="100" required placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
 <button id="submit">Войти &nbsp; →</button></form>
 <button class="link" id="toggle">Создать профиль</button>
-<p>Профиль хранится в этом браузере. Для игры используйте отдельный пароль.</p>
+<p>Профиль сохраняется только в этом браузере. Придумайте отдельный пароль для игры.</p>
 </section>
 <section id="lobby" hidden>
 <div class="small" id="user"></div>
-<p>Создатель комнаты играет за шпиона. Друг вводит код и получает роль снайпера.</p>
+<p>Создайте комнату, чтобы играть за шпиона, или введите код друга, чтобы стать снайпером.</p>
 <button id="host">Создать комнату</button>
 <form id="join"><input id="key" placeholder="Код комнаты" maxlength="6" minlength="6" required aria-label="Код комнаты"><button class="alt">Войти</button></form>
 <hr><button id="local" class="alt">Вдвоём на одном экране</button>
@@ -61,5 +62,5 @@
 <footer>19 гостей &nbsp; / &nbsp; 120 секунд &nbsp; / &nbsp; 1 выстрел</footer>
 </article></main>
 <canvas id="game" tabindex="0" hidden></canvas>
-<script src="peerjs.min.js"></script><script src="game.js"></script><script src="lobby.js"></script>
+<script src="peerjs.min.js"></script><script src="game.js"></script><script src="lobby.js?v=2"></script>
 </html>
