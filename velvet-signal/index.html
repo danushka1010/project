@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вне кадра • Игра для двоих</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#0a151c;color:#f8ebcd;margin:0;font:16px Arial,sans-serif}main{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 42%,#1d3841,transparent 68%)}svg#art{position:absolute;height:100%;width:63%;right:0;bottom:0}article{position:relative;margin:5vh 0 5vh 8vw;width:390px;max-width:85vw}header,footer,.small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:2.5px;color:#e9b978}header{display:flex;align-items:center;gap:15px}header:before{content:"";display:block;width:43px;border-top:2px solid}h1{font:bold clamp(65px,7.6vw,130px)/.86 Georgia,serif;letter-spacing:-.065em;margin:28px 0 34px}h1 span{color:#f56749}input,button{display:block;width:100%;padding:16px 19px;font:600 16px Arial;border:1px solid #577079;background:#0c1b24bb;color:inherit;border-radius:4px;margin:10px 0}input{font-weight:400}input:focus{outline:1px solid #ffcc82}button{background:#f7c886;color:#111b23;border-color:transparent;cursor:pointer;transition:.2s}button:hover{filter:brightness(1.14);transform:translateY(-1px)}button.alt{color:#ffdc9e;background:#132832;border-color:#536775}button.link{background:none;color:#f7c886;font-size:14px;padding:5px}p{color:#bbcccb;font:15px/1.55 Arial;margin:14px 0}footer{margin-top:32px;color:#94aeae;font-size:11px}#msg{color:#ffa68a;line-height:1.45}#code{font:bold 46px monospace;letter-spacing:8px}canvas{width:100vw;height:100vh;outline:none;display:block}canvas[hidden],[hidden]{display:none!important}#copy{margin-top:25px}hr{border:0;border-top:1px solid #375059;margin:22px 0}#join{display:flex;gap:8px}#join button{width:43%}#join input{width:57%;text-transform:uppercase}#join input::placeholder{text-transform:none} @media(max-width:850px){svg#art{opacity:.3;width:100%}article{margin:40px auto}main{background:#0a141b}}
+</style>
+<main>
+<svg id="art" viewBox="0 0 880 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffbb70"/><stop offset="1" stop-color="#df3a29"/></linearGradient>
+<pattern id="windows" width="16" height="32" patternUnits="userSpaceOnUse"><rect width="5" height="17" fill="#fcad5c"/></pattern>
+<pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V6" stroke="#41606a" stroke-width="1.2"/></pattern>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="city" d="M60 824V626H120V512H148V451H158V390H165V451H175V512H212V599H255V575H640V548H693V444H721V388H733V344H739V388H752V444H783V576H814V505H880V900H60Z"/>
+</defs>
+<circle cx="461" cy="410" r="318" fill="url(#sun)"/>
+<g stroke="#ecb576" fill="none"><circle cx="461" cy="410" r="335"/><circle cx="461" cy="410" r="342" opacity=".42"/></g>
+<path fill="#ab372a" opacity=".42" d="M86 440L400 428H86M66 489L514 462H66M545 328H815L545 340M700 290H832L700 297"/>
+<use href="#city" fill="#112932"/><use href="#city" fill="url(#windows)" opacity=".48"/>
+<path fill="#09141c" d="M-80 900L78 681 336 555 372 471 325 313 576 254 589 345 620 391 589 399 576 469 559 492 502 488 506 550 720 647 878 900Z"/>
+<path fill="#ed965c" d="M441 318L573 292 585 346 615 389 578 395 572 420 534 427 572 437 556 478 504 471 431 396Z"/>
+<path fill="#a2392f" d="M451 344L527 388 516 429 556 478 483 461 413 372M585 359L562 398 610 389Z"/>
+<path fill="#0a151c" d="M424 334L527 350 596 328 601 347 578 360 568 379 531 388 502 357 431 350Z"/>
+<path fill="#ffcf83" d="M526 358L558 350 533 367Z"/>
+<path fill="#be5340" d="M446 362Q409 321 408 360Q409 396 449 402"/>
+<path fill="#09141c" d="M145 374L300 302 324 177 364 151 531 169 591 262 735 273 645 305 341 357Z"/>
+<path fill="#243e47" d="M324 179L365 158 529 176 574 248 418 216Z"/>
+<path fill="#913229" d="M304 276L576 240 594 264 300 310Z"/>
+<path fill="#ffad60" d="M319 187L364 149 531 166 583 246 522 181 365 162Z"/>
+<path fill="#fff1cb" d="M358 511L511 574 503 514 548 562 557 850Z"/>
+<path fill="#d24a32" d="M477 587L513 570 536 593 516 624 552 725 554 864 512 775 499 628Z"/>
+<path fill="#203843" d="M343 504L203 655 307 649 246 701 513 900H565Z"/>
+<path fill="url(#lines)" d="M326 549L234 642 319 633 266 699 499 872Z"/>
+<path fill="#1e3641" d="M517 510L650 649 613 645 681 712 563 900 548 576Z"/>
+<path fill="#f66a46" d="M637 769L713 737 733 754Z"/>
+<g fill="none" stroke="#fff0c6" stroke-width="1.6" opacity=".85" transform="translate(532 366)">
+<circle r="167"/><circle r="161" stroke-dasharray="1 9"/><path d="M-226 0H-77M77 0H250M0-242V-78M0 78V228M-15 0H15M0-15V15"/></g>
+<rect width="100%" height="100%" filter="url(#paper)" opacity=".061"/>
+</svg>
+<article><header>Операция &nbsp; / &nbsp; 019</header><h1>ВНЕ<br><span>КАДРА</span></h1>
+<section id="login">
+<form id="auth"><input id="name" required minlength="2" maxlength="24" placeholder="Логин" autocomplete="username" aria-label="Логин">
+<input id="pass" type="password" minlength="6" maxlength="100" required placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
+<button id="submit">Войти &nbsp; →</button></form>
+<button class="link" id="toggle">Создать профиль</button>
+<p>Профиль хранится в этом браузере. Для игры используйте отдельный пароль.</p>
+</section>
+<section id="lobby" hidden>
+<div class="small" id="user"></div>
+<p>Создатель комнаты играет за шпиона. Друг вводит код и получает роль снайпера.</p>
+<button id="host">Создать комнату</button>
+<form id="join"><input id="key" placeholder="Код комнаты" maxlength="6" minlength="6" required aria-label="Код комнаты"><button class="alt">Войти</button></form>
+<hr><button id="local" class="alt">Вдвоём на одном экране</button>
+<button class="link" id="logout">Сменить профиль</button>
+</section>
+<section id="hold" hidden><p id="info"></p><div id="code"></div><button id="copy">Скопировать код</button><button class="alt" id="cancel">Вернуться</button></section>
+<div id="msg" role="status"></div>
+<footer>19 гостей &nbsp; / &nbsp; 120 секунд &nbsp; / &nbsp; 1 выстрел</footer>
+</article></main>
+<canvas id="game" tabindex="0" hidden></canvas>
+<script src="peerjs.min.js"></script><script src="game.js"></script><script src="lobby.js"></script>
+</html>
