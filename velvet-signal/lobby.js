@@ -49,6 +49,13 @@ $('copy').onclick = async () => {
 };
 window.party = {
   mode:'local',ended:false,
+  get locked(){return document.pointerLockElement===$('game')},
+  finish(){
+    this.ended=true;
+    $('game').classList.remove('playing');
+    $('lockHint').hidden=true;
+    if(this.locked) document.exitPointerLock();
+  },
   send: s => {if(conn?.open)conn.send(s)},
   take: () => queue.shift() || '',
   back: reason => {
@@ -64,27 +71,56 @@ async function launch(mode) {
   screen('hold');
   $('copy').hidden = true;
   $('code').textContent = '';
-  $('info').textContent = 'Загрузка зала…';
+  $('info').textContent = 'Загрузка веранды…';
   $('cancel').onclick = () => party.back('');
   const canvas = $('game');
   try {
     const engine = new Engine({executable:'game',canvas,canvasResizePolicy:2,focusCanvas:true,
-      onProgress:(a,b)=>{if(b)$('info').textContent='Загрузка зала… '+Math.floor(a*100/b)+'%'}});
-    await engine.startGame();
+      onProgress:(a,b)=>{if(b)$('info').textContent='Загрузка веранды… '+Math.floor(a*100/b)+'%'}});
+    await Promise.all([engine.init('game'),engine.preloadFile('game.pck?v=4','game.pck')]);
+    await engine.start({args:['--main-pack','game.pck']});
     document.querySelector('main').hidden = true;
     canvas.hidden = false;
     canvas.focus();
+    canvas.classList.add('playing');
+    updateCapture();
     window.dispatchEvent(new Event('resize'));
   } catch (e) {$('info').textContent='Не удалось запустить Godot. Включите WebGL 2 и обновите страницу.';console.error(e)}
 }
-$('game').addEventListener('mousedown',e=>{
-  if (!document.pointerLockElement && !party.ended) {
+function updateCapture(message=''){
+  const hint=$('lockHint');
+  hint.hidden=$('game').hidden || party.ended || party.locked;
+  hint.textContent=message || (party.mode==='host' ? 'Щёлкните для управления камерой' : 'Щёлкните для захвата прицела · без выстрела');
+}
+function lockFailure(){
+  updateCapture('Разрешите захват мыши в браузере и щёлкните ещё раз');
+}
+// The initial pointer move can contain the entire distance from the menu button.
+let acceptMotionAt=Infinity;
+window.addEventListener('pointermove',e=>{
+  if(started && !party.ended && (!party.locked || performance.now()<acceptMotionAt)){
     e.stopImmediatePropagation();
-    $('game').requestPointerLock();
   }
 },true);
+document.addEventListener('pointerlockchange',()=>{
+  acceptMotionAt=party.locked ? performance.now()+120 : Infinity;
+  updateCapture();
+});
+document.addEventListener('pointerlockerror',lockFailure);
+// Consume the acquiring click before Godot sees a mouse button event.
+$('game').addEventListener('mousedown',e=>{
+  if(party.ended || party.locked)return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  if(e.button!==0)return;
+  $('game').focus();
+  try {
+    const request=$('game').requestPointerLock();
+    if(request)request.catch(lockFailure);
+  } catch {lockFailure()}
+},true);
 function room(host,code) {
-  const prefix='velvet019-v2-';
+  const prefix='velvet019-v4-';
   screen('hold');
   $('info').textContent='Устанавливаем соединение…';
   $('copy').hidden=true;
@@ -107,10 +143,10 @@ function room(host,code) {
       try {a=JSON.parse(s)} catch {return}
       if(!Array.isArray(a))return;
       if(host) {
-        if(a.length!==3||!a.slice(0,2).every(Number.isFinite)||typeof a[2]!=='boolean')return;
+        if(a.length!==5||![a[0],a[1],a[3],a[4]].every(Number.isFinite)||typeof a[2]!=='boolean')return;
       } else {
-        if(a.length!==98||!Number.isFinite(a[0])||typeof a[1]!=='boolean'||typeof a[2]!=='string')return;
-        for(let i=3;i<98;i+=5)if(!a.slice(i,i+4).every(Number.isFinite)||!Number.isInteger(a[i+4])||a[i+4]<0||a[i+4]>5||a[i]<0||a[i]>94)return;
+        if(a.length!==99||!Number.isFinite(a[3])||a[3]<0||a[3]>1||!Number.isFinite(a[0])||typeof a[1]!=='boolean'||typeof a[2]!=='string')return;
+        for(let i=4;i<99;i+=5)if(!a.slice(i,i+4).every(Number.isFinite)||!Number.isInteger(a[i+4])||a[i+4]<0||a[i+4]>5||a[i]<0||a[i]>94)return;
       }
       if(queue.length>2)queue.shift();
       queue.push(s);
