@@ -9,11 +9,32 @@
 *{box-sizing:border-box}body{background:#0a151c;color:#f8ebcd;margin:0;font:16px Manrope,Arial,sans-serif}main{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 42%,#1d3841,transparent 68%)}svg#art{position:absolute;height:100%;width:63%;right:0;bottom:0}article{position:relative;margin:5vh 0 5vh 8vw;width:390px;max-width:85vw}header,footer,.small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:2.5px;color:#e9b978}header{display:flex;align-items:center;gap:15px}header:before{content:"";display:block;width:43px;border-top:2px solid}h1{font:bold clamp(65px,7.6vw,130px)/.86 Georgia,serif;letter-spacing:-.065em;margin:28px 0 34px}h1 span{color:#f56749}input,button{display:block;width:100%;padding:16px 19px;font:600 16px Manrope,Arial;border:1px solid #577079;background:#0c1b24bb;color:inherit;border-radius:4px;margin:10px 0}input{font-weight:400}input:focus{outline:1px solid #ffcc82}button{background:#f7c886;color:#111b23;border-color:transparent;cursor:pointer;transition:.2s}button:hover{filter:brightness(1.14);transform:translateY(-1px)}button.alt{color:#ffdc9e;background:#132832;border-color:#536775}button.link{background:none;color:#f7c886;font-size:14px;padding:5px}p{color:#bbcccb;font:15px/1.55 Manrope,Arial;margin:14px 0}footer{margin-top:32px;color:#94aeae;font-size:11px}#msg{color:#ffa68a;line-height:1.45}#code{font:bold 46px monospace;letter-spacing:8px}canvas{width:100vw;height:100vh;outline:none;display:block}canvas[hidden],[hidden]{display:none!important}#copy{margin-top:25px}hr{border:0;border-top:1px solid #375059;margin:22px 0}#join{display:flex;gap:8px}#join button{width:43%}#join input{width:57%;text-transform:uppercase}#join input::placeholder{text-transform:none} @media(max-width:850px){svg#art{opacity:.3;width:100%}article{margin:40px auto}main{background:#0a141b}}
 #game.playing{cursor:none!important}
 #lockHint{position:fixed;top:10%;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;color:#ffdb98;background:#091720f5;border:1px solid #9f8048;padding:12px 21px;text-align:center;border-radius:9px;font:16px Manrope,Arial;width:max-content;max-width:76vw}
-#graphics{margin:14px 0;color:#f7c886}
-#graphics summary{cursor:pointer;font-size:15px;text-align:center}
-#graphics label{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:12px 16px;border:1px solid #536775;border-radius:4px;background:#132832;cursor:pointer}
-#graphics input{margin:0;width:22px;height:22px;accent-color:#f7c886;cursor:pointer}
-#graphics p{font-size:14px;margin:8px 0}
+#graphics{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px 0 10px;padding:11px;font-size:15px}
+#graphics svg{width:19px;height:19px;stroke:currentColor;fill:#132832;stroke-width:1.6}
+#key{letter-spacing:3px;font-family:monospace;font-size:19px}#key::placeholder{letter-spacing:0;font:16px Manrope,Arial}
+#host,#join button{padding-inline:10px}#join input{width:48%;min-width:0}#join button{width:52%}
+#join>*{margin:2px 0}#code{user-select:all;color:#ffcd86}
+:focus-visible{outline:2px solid #79ebc9;outline-offset:3px}
+dialog{width:min(540px,94vw);max-height:94svh;overflow:auto;background:#0d202b;color:#fff6e6;border:1px solid #58615c;border-radius:14px;padding:clamp(18px,3vw,32px);box-shadow:0 18px 80px #02090e99;color-scheme:dark}
+dialog::backdrop{background:#020a12c9;backdrop-filter:blur(6px)}
+.dialog-title,.actions,dialog label{display:flex;align-items:center;justify-content:space-between;gap:14px}
+dialog h2{margin:0;font:normal 32px Georgia,serif}
+dialog h3{color:#f7c886;font:bold 12px Manrope,Arial;letter-spacing:2px;text-transform:uppercase;margin:22px 0 6px;padding-bottom:8px;border-bottom:1px solid #354b50}
+dialog label{font-size:15px;min-height:40px;cursor:pointer}
+dialog label:hover{color:#ffdc9e}
+dialog p{font-size:13px;color:#adbfbe;line-height:1.45;margin:0 0 8px}
+dialog input{margin:0;padding:0;accent-color:#ffcb84;cursor:pointer}
+dialog input[type=checkbox]{appearance:none;width:42px;height:24px;background:#324952;border:1px solid #64818b;border-radius:20px;flex:none;transition:background .15s}
+dialog input[type=checkbox]:before{content:"";display:block;background:#d5e5e5;width:16px;height:16px;border-radius:50%;margin:3px;transition:transform .15s}
+dialog input:checked{background:#ffcb84;border-color:#ffcb84}
+dialog input:checked:before{transform:translateX(18px);background:#10242e}
+dialog label.slider{display:grid;grid-template-columns:1.15fr 1fr 52px;gap:10px}
+dialog input[type=range]{min-width:60px;width:100%;height:24px}
+dialog output{text-align:right;color:#ffda9d;font-variant-numeric:tabular-nums}
+dialog button{margin:0;padding:12px}
+#closePrefs{width:36px;padding:0;line-height:34px;font-size:24px}
+.actions{margin-top:20px}.actions .link{color:#c5d2d2}
+@media(max-width:440px){dialog label.slider{grid-template-columns:1fr 52px;gap:2px;margin:8px 0}dialog input[type=range]{grid-column:1/-1;grid-row:2}.actions{gap:5px}}
 </style>
 <main>
 <svg id="art" viewBox="0 0 880 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
@@ -58,22 +79,36 @@
 </section>
 <section id="lobby" hidden>
 <div class="small" id="user"></div>
-<p>Создайте комнату, чтобы играть за шпиона, или введите код друга, чтобы стать снайпером. Шпиону нужно забрать досье из кабинета справа и выполнить ещё два задания.</p>
-<button id="host">Создать комнату</button>
-<form id="join"><input id="key" placeholder="Код комнаты" maxlength="6" minlength="6" required aria-label="Код комнаты"><button class="alt">Войти</button></form>
+<p>Шпиону нужно забрать досье из кабинета справа и выполнить ещё два задания. У снайпера один выстрел, чтобы его остановить.</p>
+<button id="host">Шпион · Создать комнату</button>
+<form id="join"><input id="key" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="Код друга" maxlength="6" minlength="6" required aria-label="Код комнаты"><button class="alt">Снайпер · Войти</button></form>
 <hr><button id="local" class="alt">Вдвоём на одном экране</button>
 <button class="link" id="logout">Сменить профиль</button>
 </section>
 <section id="hold" hidden><p id="info"></p><div id="code"></div><button id="copy">Скопировать код</button><button class="alt" id="cancel">Вернуться</button></section>
-<details id="graphics">
-<summary>Настройки</summary>
-<label for="ultra">Ультра<input type="checkbox" role="switch" id="ultra" aria-describedby="ultraInfo"></label>
-<p id="ultraInfo">Повышенная чёткость, сглаживание и детальные отражения. Требует больше ресурсов видеокарты.</p>
-</details>
+<button class="alt" id="graphics" aria-haspopup="dialog" aria-controls="preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/><circle cx="8" cy="5" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="10" cy="19" r="2.5"/></svg>Настройки</button>
 <div id="msg" role="status"></div>
 <footer>19 гостей &nbsp; / &nbsp; 120 секунд &nbsp; / &nbsp; 1 выстрел</footer>
 </article></main>
+<dialog id="preferences" aria-labelledby="prefsTitle">
+<div class="dialog-title"><h2 id="prefsTitle">Настройки</h2><button class="alt" aria-label="Закрыть" id="closePrefs">×</button></div>
+<h3>Изображение</h3>
+<label>Ультра<input type="checkbox" role="switch" id="ultra" aria-describedby="ultraInfo"></label>
+<p id="ultraInfo">Повышенная чёткость, сглаживание и детальные отражения. Увеличивает нагрузку на видеокарту.</p>
+<label class="slider" for="brightness">Яркость<input id="brightness" type="range" min="70" max="130" value="100" step="5"><output for="brightness"></output></label>
+<h3>Чувствительность мыши</h3>
+<label class="slider" for="spy">Камера шпиона<input id="spy" type="range" min="25" max="200" value="100" step="5"><output for="spy"></output></label>
+<label class="slider" for="sniper">Прицел снайпера<input id="sniper" type="range" min="25" max="200" value="100" step="5"><output for="sniper"></output></label>
+<label>Инверсия по вертикали<input id="invert" type="checkbox" role="switch"></label>
+<h3>Интерфейс</h3>
+<label>Свернуть задания при старте<input id="compact" type="checkbox" role="switch"></label>
+<p>Нажмите Tab в игре, чтобы скрыть или раскрыть список.</p>
+<label>Подсказки управления<input id="hints" type="checkbox" role="switch" checked></label>
+<label>Контрастный прицел<input id="contrast" type="checkbox" role="switch"></label>
+<label>Счётчик FPS<input id="fps" type="checkbox" role="switch"></label>
+<div class="actions"><button id="defaults" class="link">Сбросить настройки</button><button id="applyPrefs">Готово</button></div>
+</dialog>
 <div role="status" id="lockHint" hidden></div>
 <canvas id="game" tabindex="0" hidden></canvas>
-<script src="peerjs.min.js"></script><script src="game.js"></script><script src="lobby.js?v=6"></script>
+<script src="peerjs.min.js"></script><script src="game.js"></script><script src="lobby.js?v=7"></script>
 </html>

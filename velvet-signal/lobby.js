@@ -3,9 +3,41 @@ const $ = id => document.getElementById(id);
 const rand = n => crypto.getRandomValues(new Uint8Array(n));
 const bytes = value => Array.from(new Uint8Array(value));
 let registering = false, peer, conn, timer, started = false, queue = [];
-const ultra=$('ultra');
-ultra.checked=localStorage.getItem('velvet.graphics.ultra')==='1';
-ultra.onchange=()=>localStorage.setItem('velvet.graphics.ultra',ultra.checked?'1':'0');
+const prefs = $('preferences');
+const fields = [...prefs.querySelectorAll('input')];
+const preferenceKey = field => 'velvet.graphics.' + field.id;
+function displayValue(field) {
+  if (field.type === 'range') field.nextElementSibling.value = field.value + ' %';
+}
+function persist(field) {
+  displayValue(field);
+  const value = field.type === 'range' ? field.value : Number(field.checked);
+  localStorage.setItem(preferenceKey(field), String(value));
+}
+for (const field of fields) {
+  const saved = localStorage.getItem(preferenceKey(field));
+  if (saved !== null) {
+    if (field.type === 'range') field.value = saved;
+    else field.checked = saved === '1';
+  }
+  displayValue(field);
+  field.oninput = () => persist(field);
+}
+$('graphics').onclick = () => prefs.showModal();
+$('closePrefs').onclick = $('applyPrefs').onclick = () => prefs.close();
+$('defaults').onclick = () => {
+  for (const field of fields) {
+    if (field.type === 'range') field.value = field.defaultValue;
+    else field.checked = field.defaultChecked;
+    persist(field);
+  }
+};
+const cleanCode = value => value.toUpperCase().replace(/[\s-]/g,'').slice(0,6);
+$('key').onpaste = event => {
+  if (!event.clipboardData) return;
+  event.preventDefault();
+  $('key').value = cleanCode(event.clipboardData.getData('text'));
+};
 function screen(id, message = '') {
   $('graphics').hidden=id==='hold';
   for (const panel of ['login','hold','lobby']) $(panel).hidden = panel !== id;
@@ -53,7 +85,10 @@ $('copy').onclick = async () => {
 };
 window.party = {
   mode:'local',ended:false,
-  get ultra(){return $('ultra').checked},
+  get preferences(){
+    return JSON.stringify(Object.fromEntries(fields.map(field =>
+      [field.id, field.type === 'range' ? field.valueAsNumber : field.checked])));
+  },
   get locked(){return document.pointerLockElement===$('game')},
   finish(){
     this.ended=true;
@@ -82,7 +117,7 @@ async function launch(mode) {
   try {
     const engine = new Engine({executable:'game',canvas,canvasResizePolicy:2,focusCanvas:true,
       onProgress:(a,b)=>{if(b)$('info').textContent='Загрузка веранды… '+Math.floor(a*100/b)+'%'}});
-    await Promise.all([engine.init('game'),engine.preloadFile('game.pck?v=6','game.pck')]);
+    await Promise.all([engine.init('game'),engine.preloadFile('game.pck?v=7','game.pck')]);
     await engine.start({args:['--main-pack','game.pck']});
     document.querySelector('main').hidden = true;
     canvas.hidden = false;
@@ -92,6 +127,9 @@ async function launch(mode) {
     window.dispatchEvent(new Event('resize'));
   } catch (e) {$('info').textContent='Не удалось запустить Godot. Включите WebGL 2 и обновите страницу.';console.error(e)}
 }
+window.addEventListener('keydown', event => {
+  if (event.key === 'Tab' && started && !$('game').hidden) event.preventDefault();
+}, true);
 function updateCapture(message=''){
   const hint=$('lockHint');
   hint.hidden=$('game').hidden || party.ended || party.locked;
@@ -171,7 +209,7 @@ function room(host,code) {
   if(host)p.on('connection',link);
 }
 $('host').onclick=()=>room(true,bytes(rand(6)).map(i=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[i%32]).join(''));
-$('join').onsubmit=e=>{e.preventDefault();const code=$('key').value.trim().toUpperCase();if(/^[A-Z2-9]{6}$/.test(code))room(false,code);else $('msg').textContent='Проверьте код комнаты.'};
+$('join').onsubmit=e=>{e.preventDefault();const code=cleanCode($('key').value);if(/^[A-Z2-9]{6}$/.test(code))room(false,code);else $('msg').textContent='Проверьте код комнаты.'};
 $('local').onclick=()=>launch('local');
 screen(sessionStorage.velvetUser?'lobby':'login',sessionStorage.velvetMsg);
 delete sessionStorage.velvetMsg;
